@@ -37,7 +37,14 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build
-        run: npm run build -- --base=/README/
+        run: |
+          REPO_NAME="${{ github.event.repository.name }}"
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            BASE_PATH="/"
+          else
+            BASE_PATH="/${REPO_NAME}/"
+          fi
+          npm run build -- --base="$BASE_PATH"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
